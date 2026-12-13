@@ -210,6 +210,18 @@ Fork 本项目并开启工作流更新，具体步骤请见[详细教程](./docs
 
 ### 命令行
 
+#### 使用家庭网络一键更新
+
+在连接家庭网络的电脑上检出本仓库后，先安装 **Python 3.13**（包含 `venv` 和 `pip`）以及 **FFmpeg**（`ffmpeg` 和 `ffprobe` 均需在 PATH 中）。然后在仓库根目录运行：
+
+```bash
+python3.13 run_home.py
+```
+
+Windows 可双击 `run_home.bat`，或在命令行运行 `py -3.13 run_home.py`；Linux/macOS 也可运行 `sh run_home.sh`。脚本创建独立虚拟环境，按 `Pipfile.lock` 安装依赖，然后在本机网络上运行更新。生成路径由 `config/user_config.ini` 的 `final_file` 决定；当前配置会更新 `output/user_result.m3u`。脚本不会自动推送 GitHub 或启动网页服务。
+
+只安装依赖可使用 `python3.13 run_home.py --setup-only`。默认从 PyPI 下载锁定的包（保留哈希校验）；如需其他可信镜像，可通过环境变量 `IPTV_PYPI_INDEX` 指定其 simple 地址。现有配置仍然生效，例如 `open_request = False` 时酒店和组播源使用已有缓存，不会发起新的搜索。开启 `open_driver` 时还需安装兼容的 Chrome 和驱动。不同设备和网络的测速结果可能不同。
+
 ```shell
 pip install pipenv
 ```
