@@ -673,10 +673,9 @@ def get_backup_channel_urls(info_list, ipv_type_prefer, origin_type_prefer):
 
 def get_primary_backup_channel_urls(info_list, ipv_type_prefer, origin_type_prefer):
     """
-    Get 1 primary + 1 backup urls for a channel
+    Get the selected URLs up to the configured per-channel limit.
     """
-    channel_urls = get_total_urls(info_list, ipv_type_prefer, origin_type_prefer)
-    return channel_urls[:2]
+    return get_total_urls(info_list, ipv_type_prefer, origin_type_prefer)
 
 
 def write_channel_to_file(data, ipv6=False, callback=None, path=None, url_selector=None):

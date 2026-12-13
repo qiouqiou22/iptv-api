@@ -295,9 +295,8 @@ async def get_speed(url, ipv6_proxy=None, filter_resolution=config.open_filter_r
                         cache_item['resolution']) > min_resolution:
                     return cache_item
         if ipv6_proxy and url_is_ipv6:
-            data['speed'] = float("inf")
-            data['delay'] = 0
-            data['resolution'] = "1920x1080"
+            # Without IPv6 connectivity, the stream has not been measured.
+            return data
         elif re.match(constants.rtmp_url_pattern, url) is not None:
             start_time = time()
             data['resolution'] = await get_resolution_ffprobe(url, timeout)
@@ -321,9 +320,9 @@ def sort_urls_key(item):
     """
     speed, resolution, origin = item["speed"], item["resolution"], item["origin"]
     if origin == "whitelist":
-        return float("inf")
+        return (1, 0, 0)
     else:
-        return speed + get_resolution_value(resolution)
+        return (0, speed or 0, get_resolution_value(resolution))
 
 
 def sort_urls(name, data, supply=config.open_supply, filter_speed=config.open_filter_speed, min_speed=config.min_speed,
