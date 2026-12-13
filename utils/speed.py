@@ -360,8 +360,7 @@ def sort_urls(name, data, supply=config.open_supply, filter_speed=config.open_fi
                 except Exception as e:
                     print(e)
                 if (not supply and filter_speed and avg_speed < min_speed) or (
-                        not supply and filter_resolution and get_resolution_value(resolution) < min_resolution) or (
-                        supply and avg_delay < 0):
+                        not supply and filter_resolution and get_resolution_value(resolution) < min_resolution):
                     continue
                 result["delay"] = avg_delay
                 result["speed"] = avg_speed
